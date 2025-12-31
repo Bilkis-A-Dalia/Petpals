@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container my-5">
+  <div class="card mx-auto shadow-lg border-0" style="max-width: 600px; border-radius: 15px;">
+    <div class="card-body text-center">
+
+      <!-- Pet Image -->
+      <div class="mb-4">
+        {% if pet.image %}
+          <img src="{{ pet.image.url }}" 
+               alt="{{ pet.name }}" 
+               class="img-fluid rounded shadow-sm"
+               style="max-height: 250px; object-fit: cover; border-radius: 12px;">
+        {% else %}
+          <img src="{% static 'default_pet.jpg' %}" 
+               alt="Default Pet Image"
+               class="img-fluid rounded shadow-sm"
+               style="max-height: 250px; object-fit: cover; border-radius: 12px;">
+        {% endif %}
+      </div>
+
+      <!-- Pet Info -->
+      <h3 class="fw-bold" style="color: #5D3FD3;">
+        {{ pet.name }}
+        <small class="text-muted fs-6">({{ pet.pet_type }})</small>
+      </h3>
+
+      <p class="text-secondary mt-2 mb-1">
+        <strong>Age:</strong> {{ pet.age }} years
+      </p>
+      <p class="text-secondary mb-1">
+        <strong>Posted by:</strong> {{ pet.posted_by.username }}
+      </p>
+      <p class="mt-3">
+        {{ pet.description|default:"No description provided." }}
+      </p>
+
+      <!-- Availability Badge -->
+      <div class="mt-3">
+        {% if pet.available %}
+          <span class="badge bg-success px-3 py-2">Available for Adoption</span>
+        {% else %}
+          <span class="badge bg-secondary px-3 py-2">Already Adopted</span>
+        {% endif %}
+      </div>
+
+      <!-- Adoption Button (for other users) -->
+      {% if pet.available and user.is_authenticated and user != pet.posted_by %}
+      <div class="mt-4">
+        <a href="{% url 'adoption_request' pet.id %}" 
+           class="btn btn-success px-4 py-2"
+           style="border:none; border-radius:8px;">
+           Request Adoption
+        </a>
+      </div>
+      {% endif %}
+
+      <!-- Owner Action Buttons -->
+      {% if request.user == pet.posted_by %}
+      <hr class="my-4">
+      <div class="d-flex justify-content-center gap-3">
+        <a href="{% url 'pet_update' pet.id %}" 
+           class="btn btn-warning px-4 py-2 text-white"
+           style="border:none; border-radius:8px;">
+           Edit
+        </a>
+        <a href="{% url 'pet_delete' pet.id %}" 
+           class="btn btn-danger px-4 py-2"
+           style="border:none; border-radius:8px;">
+           Delete
+        </a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

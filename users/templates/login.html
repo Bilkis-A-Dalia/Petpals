@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+  <h2 class="text-center fw-bold mb-4" style="color:#5D3FD3;">🔐 Login</h2>
+  <div class="mx-auto p-4 shadow" style="max-width:500px; background-color:#f9f7fb; border-radius:10px;">
+    <form method="POST">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label>Username</label>
+        <input type="text" name="username" class="form-control" required placeholder="Enter username">
+      </div>
+      <div class="mb-3">
+        <label>Password</label>
+        <input type="password" name="password" class="form-control" required placeholder="Enter password">
+      </div>
+      <button class="btn w-100" style="background-color:#AD88C6; color:white;">Login</button>
+    </form>
+    <div class="text-center mt-3">
+      <p>Don’t have an account? <a href="{% url 'register' %}" style="color:#7469B6;">Register</a></p>
+      <p>Forgot password? <a href="{% url 'reset_password' %}" style="color:#7469B6;">Reset here</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

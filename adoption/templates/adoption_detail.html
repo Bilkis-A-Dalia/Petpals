@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+  <div class="card shadow mx-auto" style="max-width:600px;">
+    <div class="card-body text-center">
+      <h4 class="text-center fw-bold mb-4" style="color:#5D3FD3;">Adoption Request Details</h4>
+      <p><strong>Pet:</strong> {{ adoption_request.pet.name }}</p>
+      <p><strong>Requested By:</strong> {{ adoption_request.requester.username }}</p>
+      <p><strong>Message:</strong> {{ adoption_request.message|default:"(No message)" }}</p>
+      <p><strong>Status:</strong> {{ adoption_request.status }}</p>
+      <p><strong>Date:</strong> {{ adoption_request.created_at|date:"M d, Y" }}</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

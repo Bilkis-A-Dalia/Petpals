@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="container text-center my-5">
+  <h2 class="text-center fw-bold mb-4" style="color:#5D3FD3;">👤 Profile</h2>
+
+  <div class="card mx-auto mt-4 shadow" style="max-width:500px;">
+    <div class="card-body">
+      {% if request.user.profile.profile_pic %}
+        <img src="{{ request.user.profile.profile_pic.url }}" 
+             class="rounded-circle mb-3" width="120" height="120" alt="Profile Picture">
+      {% else %}
+        <img src="{% static 'default.jpg' %}" 
+             class="rounded-circle mb-3" width="120" height="120" alt="Default Picture">
+      {% endif %}
+
+      <h4>{{ request.user.username }}</h4>
+      <p>Email: {{ request.user.email }}</p>
+      <p>{{ request.user.profile.bio|default:"No bio added yet." }}</p>
+
+      <a href="{% url 'edit_profile' %}" class="btn btn-primary mt-2" style="background-color:#7469B6; border:none;">Edit Profile</a>
+      <a href="{% url 'password_change' %}" class="btn btn-warning mt-2">Change Password</a>
+      <a href="{% url 'logout' %}" class="btn btn-danger mt-2">Logout</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero text-center">
+  <!-- Adoption Info -->
+  <p class="text-center fw-semibold mb-4" style="color:#5D3FD3;">------- Be a hero, give a loving home to a pet in need -------</p>
+  <h1 class="text-center fw-bold my-4"
+    style="font-size: 2.8rem; color: #5E4B9E; letter-spacing: 1px; text-shadow: 1px 1px 3px rgba(0,0,0,0.2);">
+    🐾 Welcome to <span style="color:#5E4B9E;">PetPals</span> 🐾
+</h1>
+  <p>Adopt, Care, and Connect! Find your new furry, feathery, or scaly friend today.</p>
+  <a href="{% url 'pet_list' %}" class="btn btn-primary mt-3">Explore Pets</a>
+</section>
+
+<!-- Pet Categories -->
+<div class="container text-center my-5">
+  <h2 class="text-center fw-bold mb-4" style="color:#5D3FD3;">Pet Categories</h2>
+  <div class="row justify-content-center g-4">
+
+    <!-- Dogs -->
+    <div class="col-md-3 col-6">
+      <a href="{% url 'pet_list' %}?category=Dog" class="text-decoration-none text-dark">
+        <div class="card shadow-sm border-0 h-100" style="border-radius:15px;">
+          <img src="{% static 'dog.png' %}" class="card-img-top" alt="Dogs"
+               style="height:200px; object-fit:cover; border-top-left-radius:15px; border-top-right-radius:15px;">
+          <div class="card-body">
+            <h5 class="card-title">Dogs</h5>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Cats -->
+    <div class="col-md-3 col-6">
+      <a href="{% url 'pet_list' %}?category=Cat" class="text-decoration-none text-dark">
+        <div class="card shadow-sm border-0 h-100" style="border-radius:15px;">
+          <img src="{% static 'cat.png' %}" class="card-img-top" alt="Cats"
+               style="height:200px; object-fit:cover; border-top-left-radius:15px; border-top-right-radius:15px;">
+          <div class="card-body">
+            <h5 class="card-title">Cats</h5>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Birds -->
+    <div class="col-md-3 col-6">
+      <a href="{% url 'pet_list' %}?category=Bird" class="text-decoration-none text-dark">
+        <div class="card shadow-sm border-0 h-100" style="border-radius:15px;">
+          <img src="{% static 'birds.jpg' %}" class="card-img-top" alt="Birds"
+               style="height:200px; object-fit:cover; border-top-left-radius:15px; border-top-right-radius:15px;">
+          <div class="card-body">
+            <h5 class="card-title">Birds</h5>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Others -->
+    <div class="col-md-3 col-6">
+      <a href="{% url 'pet_list' %}?category=Other" class="text-decoration-none text-dark">
+        <div class="card shadow-sm border-0 h-100" style="border-radius:15px;">
+          <img src="{% static 'fish.jpg' %}" class="card-img-top" alt="Others"
+               style="height:200px; object-fit:cover; border-top-left-radius:15px; border-top-right-radius:15px;">
+          <div class="card-body">
+            <h5 class="card-title">Others</h5>
+          </div>
+        </div>
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<!-- Guides Section -->
+<section class="container my-5">
+  <h2 class="text-center fw-bold mb-4" style="color:#5D3FD3;">Explore Pet Care Topics</h2>
+  <div class="row text-center">
+    <div class="col-md-4">
+      <div class="card p-3">
+        <h5>Training Tips</h5>
+        <p>Learn how to teach your pets good habits easily!</p>
+        <a href="{% url 'guide_list' %}" class="btn btn-primary">Explore</a>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-3">
+        <h5>Health & Wellness</h5>
+        <p>Keep pets healthy and happy with expert advice.</p>
+        <a href="{% url 'guide_list' %}" class="btn btn-primary">Explore</a>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-3">
+        <h5>Nutrition</h5>
+        <p>Find the best food plans for your beloved pets.</p>
+        <a href="{% url 'guide_list' %}" class="btn btn-primary">Explore</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

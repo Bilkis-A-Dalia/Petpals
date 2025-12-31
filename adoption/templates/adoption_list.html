@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="container my-5">
+
+<!-- Incoming Requests (for your pets) -->
+<h3 class="text-center fw-bold mb-4" style="color:#5D3FD3;"> Adoption Requests for Your Pets</h3>
+{% if incoming_requests %}
+<div class="table-responsive">
+  <table class="table table-striped shadow-sm">
+    <thead class="table-light">
+      <tr>
+        <th>Pet</th>
+        <th>Requester</th>
+        <th>Message</th>
+        <th>Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for req in incoming_requests %}
+      <tr>
+        <td><a href="{% url 'pet_detail' req.pet.id %}" class="text-decoration-none">{{ req.pet.name }}</a></td>
+        <td>{{ req.requester.username }}</td>
+        <td>{{ req.message|default:"(No message)" }}</td>
+        <td>{{ req.created_at|date:"M d, Y" }}</td>
+        <td>
+          {% if req.status == 'Pending' %}
+            <!-- Accept Button -->
+            <form method="post" action="" style="display:inline;">
+              {% csrf_token %}
+              <input type="hidden" name="request_id" value="{{ req.id }}">
+              <button type="submit" name="action" value="approve" class="btn btn-sm btn-success">Accept</button>
+            </form>
+            <!-- Reject Button -->
+            <form method="post" action="" style="display:inline;">
+              {% csrf_token %}
+              <input type="hidden" name="request_id" value="{{ req.id }}">
+              <button type="submit" name="action" value="reject" class="btn btn-sm btn-danger">Reject</button>
+            </form>
+          {% elif req.status == 'Approved' %}
+            <!-- Chat Now Button -->
+            <a href="{% url 'chat_with' req.requester.username %}" class="btn btn-sm btn-outline-primary">Chat Now</a>
+          {% elif req.status == 'Rejected' %}
+            <span class="badge bg-danger">Rejected</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="text-center fw-bold mb-4" style="color:#5D3FD3;">No adoption requests yet.</p>
+{% endif %}
+
+
+  <hr class="my-5">
+
+  <!-- Outgoing Requests -->
+  <h3 class="text-center fw-bold mb-4" style="color:#5D3FD3;">Your Adoption Requests</h3>
+  {% if my_requests %}
+  <div class="table-responsive">
+    <table class="table table-striped shadow-sm align-middle text-center">
+      <thead class="table-light">
+        <tr>
+          <th>Pet</th>
+          <th>Owner</th>
+          <th>Status</th>
+          <th>Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for req in my_requests %}
+        <tr>
+          <td><a href="{% url 'pet_detail' req.pet.id %}" class="text-decoration-none">{{ req.pet.name }}</a></td>
+          <td>{{ req.pet.posted_by.username }}</td>
+          <td>
+            {% if req.status == 'Pending' %}
+              <span class="badge bg-warning text-dark">Pending</span>
+            {% elif req.status == 'Approved' %}
+              <span class="badge bg-success">Approved</span>
+            {% else %}
+              <span class="badge bg-danger">Rejected</span>
+            {% endif %}
+          </td>
+          <td>{{ req.created_at|date:"M d, Y" }}</td>
+          <td>
+            {% if req.status == 'Approved' %}
+              <a href="{% url 'chat_with' req.pet.posted_by.username %}" class="btn btn-outline-primary btn-sm px-3">Chat Now</a>
+            {% else %}
+              <span class="text-muted">—</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="text-center text-muted">You haven't requested to adopt any pets yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

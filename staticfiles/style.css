@@ -1,0 +1,73 @@
+body {
+  font-family: 'Signika', sans-serif;
+  background-color: #faf9fc;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+/* Navbar */
+.navbar-nav .nav-link {
+  color: #333 !important;
+  transition: color 0.3s ease;
+}
+.navbar-nav .nav-link:hover {
+  color: #4C3BCF !important;
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(135deg, #E5D9F2, #C8B6E2);
+  color: #2d2d2d;
+  padding: 100px 20px;
+  border-radius: 10px;
+  margin-bottom: 40px;
+}
+.hero h1 {
+  font-size: 3rem;
+  color: #4C3BCF;
+}
+.hero p {
+  font-size: 1.2rem;
+  margin-top: 10px;
+}
+
+/* Cards */
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: #4C3BCF;
+  border: none;
+}
+.btn-primary:hover {
+  background-color: #372b9b;
+}
+.btn-success {
+  background-color: #72BF78;
+  border: none;
+}
+.btn-success:hover {
+  background-color: #5ea265;
+}
+
+/* Footer */
+footer {
+  background-color: #E5D9F2;
+  padding: 30px;
+}
+footer a {
+  color: #333;
+}
+footer a:hover {
+  color: #4C3BCF;
+}
